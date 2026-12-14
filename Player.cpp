@@ -19,7 +19,13 @@ void Player::Update(float deltaTime)
 
 void Player::Draw() const
 {
-    DrawRectangleV(position, Vector2{size, size}, SKYBLUE);
+    Rectangle source{0.0f, 0.0f, 
+        static_cast<float>(textura.width), 
+        static_cast<float>(textura.height)};
+
+    Rectangle destination{position.x, position.y, size, size};
+    
+    DrawTexturePro(textura,source, destination, Vector2{0.0f,0.0f}, 0.0f, WHITE);
 }
 
 void Player::SetSpeed(float newSpeed) 
@@ -27,4 +33,12 @@ void Player::SetSpeed(float newSpeed)
     speed = newSpeed;
 }
 
+void Player::LoadSprite(const char* path)
+{
+    textura = LoadTexture(path);
+}
 
+void Player::UnloadSprite()
+{
+    UnloadTexture(textura);
+}

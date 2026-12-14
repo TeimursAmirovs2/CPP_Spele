@@ -6,10 +6,15 @@ int main()
 {
     InitWindow(960, 600, "MyGame");
     SetTargetFPS(60);
+
+    //players constructors and init
     Player player(80.0f, 80.0f);
     player.SetSpeed(300.0f);
+    player.LoadSprite("assets/player.png");
+    
     Player player2(100.0f, 100.0f);
     player2.SetSpeed(100.0f);
+    player2.LoadSprite("assets/player.png");
 
     while (!WindowShouldClose())
     {
