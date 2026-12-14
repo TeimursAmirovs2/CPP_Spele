@@ -5,7 +5,7 @@ class Player
 private:
    Vector2 position;
    float speed = 240.0f;
-   float size = 40.0f;
+   float size = 128.0f;
    Texture2D textura{};
 public:
     Player(float x, float y);

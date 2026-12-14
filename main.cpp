@@ -1,6 +1,7 @@
 #include "vendor/raylib/raylib.h"
 #include <cmath>
 #include "Player.hpp"
+#include "Enemy.hpp"
 
 int main()
 {
@@ -16,16 +17,22 @@ int main()
     player2.SetSpeed(100.0f);
     player2.LoadSprite("assets/player.png");
 
+    Enemy enemy1(240.0f,240.0f);
+    enemy1.SetSpeed(10.0f);
+    enemy1.LoadSprite("assets/enemy.png");
+
     while (!WindowShouldClose())
     {
         player.Update(GetFrameTime());
         player2.Update(GetFrameTime());
+        enemy1.Update(GetFrameTime());
 
         //Renderer Zimetājs
         BeginDrawing();
         ClearBackground(Color{24, 28, 38, 255});
         player.Draw();
         player2.Draw();
+        enemy1.Draw();
 
         EndDrawing();
     }
