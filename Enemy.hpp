@@ -8,12 +8,12 @@ class Enemy
         float size = 128.0f;
         Texture2D textura{};
     public:
-        public:
-    Enemy(float x, float y);
+        Enemy(float x, float y);
         void Update(float deltaTime);
         void Draw() const;
         void SetSpeed(float newSpeed);
 
         void LoadSprite(const char* path);
         void UnloadSprite();
+        Rectangle GetBounds();
 };

@@ -26,6 +26,8 @@ int main()
         player.Update(GetFrameTime());
         player2.Update(GetFrameTime());
         enemy1.Update(GetFrameTime());
+        player.CheckCollionWith(enemy1.GetBounds());
+        player2.CheckCollionWith(enemy1.GetBounds());
 
         //Renderer Zimetājs
         BeginDrawing();
@@ -37,6 +39,9 @@ int main()
         EndDrawing();
     }
 
+    player.UnloadSprite();
+    player2.UnloadSprite();
+    enemy1.UnloadSprite();
     CloseWindow();
     return 0;
 }

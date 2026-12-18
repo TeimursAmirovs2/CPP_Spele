@@ -38,3 +38,8 @@ void Enemy::UnloadSprite()
 {
     UnloadTexture(textura);
 }
+
+Rectangle Enemy::GetBounds()
+{
+    return {position.x, position.y, size,size};
+}
